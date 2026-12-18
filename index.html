@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#c90016"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black">
+<title>YouTube Classic</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--red:#c90016;--dark:#333;--line:#c9c9c9;--blue:#164f8d}
+*{box-sizing:border-box}body{margin:0;background:#e7e7e7;color:#222;font:14px Helvetica,Arial,sans-serif}
+.top{height:48px;background:linear-gradient(#e9e9e9,#bcbcbc);border-bottom:1px solid #888;display:flex;align-items:center;padding:0 10px;gap:9px;box-shadow:0 1px 3px #888;position:sticky;top:0;z-index:5}
+.logo{font-weight:bold;font-size:21px;letter-spacing:-1.2px;color:#222;text-shadow:0 1px white}.logo b{background:var(--red);color:white;border-radius:5px;padding:2px 4px;margin-right:2px}
+.top small{margin-left:auto;color:#555;font-size:11px}
+.page{padding:10px 9px 72px;max-width:650px;margin:auto}
+.search{display:flex;gap:6px;margin-bottom:10px}.search input,.urlbox{min-width:0;flex:1;border:1px solid #888;border-radius:5px;padding:10px;font-size:16px;background:#fff;box-shadow:inset 0 1px 2px #ddd}
+button{border:1px solid #777;border-radius:5px;background:linear-gradient(#fff,#d2d2d2);padding:8px 12px;font-weight:bold;color:#333;text-shadow:0 1px white;box-shadow:0 1px 1px #bbb}
+button.red{background:linear-gradient(#ed3344,#ad0012);color:white;text-shadow:0 -1px #700;border-color:#8b0010}
+.section{background:linear-gradient(#fafafa,#e5e5e5);border:1px solid #bbb;border-radius:5px;margin:9px 0;overflow:hidden;box-shadow:0 1px 2px #ccc}
+.section h2{font-size:16px;margin:0;padding:9px 10px;background:linear-gradient(#f8f8f8,#d8d8d8);border-bottom:1px solid #bbb;color:#333}
+.row{display:flex;gap:10px;padding:9px;border-bottom:1px solid #d0d0d0;align-items:center;background:linear-gradient(#fff,#f2f2f2)}
+.row:last-child{border-bottom:0}.thumb{width:112px;height:68px;object-fit:cover;background:#222;border:1px solid #888;flex-shrink:0}
+.info{min-width:0;flex:1}.info strong{display:block;color:#164f8d;font-size:14px;line-height:1.25;margin-bottom:5px}.muted{font-size:11px;color:#777}
+.actions{display:flex;gap:6px;margin-top:7px}.actions button{font-size:11px;padding:5px 8px}
+.tabs{position:fixed;bottom:0;left:0;right:0;height:61px;background:linear-gradient(#ededed,#bcbcbc);border-top:1px solid #888;display:flex;justify-content:space-around;z-index:10;padding-bottom:env(safe-area-inset-bottom)}
+.tab{border:0;background:transparent;box-shadow:none;border-radius:0;flex:1;font-size:10px;color:#444;padding:5px 1px}.tab .ico{display:block;font-size:21px;line-height:25px}.tab.active{color:var(--red);background:linear-gradient(#fff,#d5d5d5);box-shadow:inset 0 2px #c90016}
+.player{width:100%;aspect-ratio:16/9;background:#000;border:1px solid #555}.player iframe{width:100%;height:100%;border:0}.empty{padding:22px;text-align:center;color:#777;line-height:1.6}
+.pill{display:inline-block;background:#ddd;border:1px solid #bbb;border-radius:12px;padding:5px 9px;margin:3px;font-size:12px}
+.notice{font-size:11px;color:#666;padding:8px;line-height:1.4}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<header class="top"><div class="logo"><b>▶</b>YouTube</div><small>Classic • 2010</small></header>
+<main class="page">
+ <section id="home">
+  <div class="search"><input id="query" placeholder="Search videos..." enterkeyhint="search"><button class="red" onclick="searchVideos()">Search</button></div>
+  <div class="section"><h2>Featured</h2>
+   <div class="row" onclick="play('dQw4w9WgXcQ','Rick Astley — Never Gonna Give You Up')"><img class="thumb" src="https://i.ytimg.com/vi/dQw4w9WgXcQ/mqdefault.jpg"><div class="info"><strong>Rick Astley — Never Gonna Give You Up</strong><span class="muted">A little trip back in time</span></div></div>
+   <div class="row" onclick="play('9bZkp7q19f0','PSY — Gangnam Style')"><img class="thumb" src="https://i.ytimg.com/vi/9bZkp7q19f0/mqdefault.jpg"><div class="info"><strong>PSY — Gangnam Style</strong><span class="muted">Classic viral video</span></div></div>
+   <div class="row" onclick="play('kJQP7kiw5Fk','Luis Fonsi — Despacito')"><img class="thumb" src="https://i.ytimg.com/vi/kJQP7kiw5Fk/mqdefault.jpg"><div class="info"><strong>Luis Fonsi — Despacito</strong><span class="muted">Popular music video</span></div></div>
+  </div>
+  <div class="section"><h2>Browse Categories</h2><div style="padding:7px">
+   <span class="pill" onclick="category('music')">♫ Music</span><span class="pill" onclick="category('comedy')">☺ Comedy</span><span class="pill" onclick="category('gaming')">🎮 Gaming</span><span class="pill" onclick="category('sports')">⚽ Sports</span><span class="pill" onclick="category('technology')">▣ Technology</span>
+  </div></div>
+  <div class="section"><h2>Watch a video</h2><div style="padding:9px"><input id="videoUrl" class="urlbox" placeholder="Paste a YouTube link or video ID"><button class="red" style="margin-top:7px;width:100%" onclick="loadPasted()">Play Video</button><div class="notice">Search opens YouTube in a new tab. Copy a video's link and paste it here to watch inside this classic interface.</div></div></div>
+ </section>
+ <section id="watch" class="hidden"><div class="section"><h2 id="playingTitle">Now Playing</h2><div class="player" id="player"></div><div style="padding:10px"><div id="playingMeta" class="muted">YouTube video</div><div class="actions"><button onclick="favoriteCurrent()">☆ Add to Favorites</button><button onclick="shareCurrent()">Share</button><button onclick="openCurrent()">Open on YouTube</button></div></div></div><button onclick="showTab('home')">‹ Back</button></section>
+ <section id="favorites" class="hidden"><div class="section"><h2>Favorites</h2><div id="favList" class="empty">Your saved videos will appear here.</div></div></section>
+ <section id="history" class="hidden"><div class="section"><h2>Recently Watched</h2><div id="historyList" class="empty">Videos you play will appear here.</div></div></section>
+ <section id="more" class="hidden"><div class="section"><h2>About YouTube Classic</h2><div class="empty">A nostalgic, independent recreation of the 2010 iPod touch YouTube look.<br><br>This is not an official Google or YouTube app. Video playback and search use YouTube's current services.</div></div></section>
+ <div id="results" class="section hidden"><h2 id="resultsTitle">Search</h2><div class="empty">Search YouTube in the new tab, then paste a video link into the player on Home.</div></div>
+</main>
+<nav class="tabs">
+ <button class="tab active" data-tab="home" onclick="showTab('home')"><span class="ico">⌂</span>Home</button>
+ <button class="tab" data-tab="watch" onclick="showTab('watch')"><span class="ico">▶</span>Watch</button>
+ <button class="tab" data-tab="favorites" onclick="showTab('favorites')"><span class="ico">☆</span>Favorites</button>
+ <button class="tab" data-tab="history" onclick="showTab('history')"><span class="ico">◷</span>History</button>
+ <button class="tab" data-tab="more" onclick="showTab('more')"><span class="ico">•••</span>More</button>
+</nav>
+<script>
+let current=null, favorites=JSON.parse(localStorage.getItem('ytc-favs')||'[]'), history=JSON.parse(localStorage.getItem('ytc-history')||'[]');
+function showTab(t){['home','watch','favorites','history','more'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==t));document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));if(t==='favorites')renderList('favList',favorites);if(t==='history')renderList('historyList',history)}
+function extractId(s){s=s.trim();if(/^[\w-]{11}$/.test(s))return s;try{let u=new URL(s);if(u.hostname.includes('youtu.be'))return u.pathname.slice(1,12);if(u.searchParams.get('v'))return u.searchParams.get('v');let m=u.pathname.match(/\/(?:shorts|embed)\/([\w-]{11})/);if(m)return m[1]}catch(e){}return null}
+function play(id,title='YouTube Video'){current={id,title};document.getElementById('playingTitle').textContent=title;document.getElementById('playingMeta').textContent='youtube.com/watch?v='+id;document.getElementById('player').innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>';history=[current,...history.filter(v=>v.id!==id)].slice(0,30);localStorage.setItem('ytc-history',JSON.stringify(history));showTab('watch')}
+function loadPasted(){let id=extractId(document.getElementById('videoUrl').value);if(!id){alert('Paste a valid YouTube video link or 11-character video ID.');return}play(id)}
+function searchVideos(){let q=document.getElementById('query').value.trim();if(!q)return;window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(q),'_blank')}
+function category(c){document.getElementById('query').value=c;searchVideos()}
+function favoriteCurrent(){if(!current)return;if(!favorites.some(v=>v.id===current.id)){favorites.unshift(current);localStorage.setItem('ytc-favs',JSON.stringify(favorites))}alert('Added to Favorites')}
+function renderList(id,arr){let el=document.getElementById(id);if(!arr.length){el.className='empty';el.textContent='Nothing here yet.';return}el.className='';el.innerHTML='';arr.forEach(v=>{let r=document.createElement('div');r.className='row';r.innerHTML='<img class="thumb" src="https://i.ytimg.com/vi/'+v.id+'/mqdefault.jpg"><div class="info"><strong></strong><span class="muted">YouTube video</span><div class="actions"><button>Play</button></div></div>';r.querySelector('strong').textContent=v.title;r.querySelector('button').onclick=()=>play(v.id,v.title);el.appendChild(r)})}
+function shareCurrent(){if(current&&navigator.share)navigator.share({title:current.title,url:'https://youtu.be/'+current.id});else if(current)prompt('Copy video link','https://youtu.be/'+current.id)}
+function openCurrent(){if(current)window.open('https://youtu.be/'+current.id,'_blank')}
+document.getElementById('query').addEventListener('keydown',e=>{if(e.key==='Enter')searchVideos()});
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>

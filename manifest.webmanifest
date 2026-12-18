@@ -1,0 +1,9 @@
+{
+  "name": "YouTube Classic 2010",
+  "short_name": "YT Classic",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#e7e7e7",
+  "theme_color": "#c90016",
+  "icons": []
+}
